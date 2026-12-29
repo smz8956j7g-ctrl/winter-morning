@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسائل شتوية | صباحيات التقدير لمنسوبات التعليم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #eef4fa;
+      --bg-mid: #dde8f4;
+      --bg-bot: #cfe0f0;
+      --blush: #f6e4ea;
+      --blush-mid: #ecd0da;
+      --blush-accent: #c58498;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(196, 204, 224, 0.72);
+      --navy: #1d3b5c;
+      --navy-soft: #2e557d;
+      --ice-blue: #5c8ab5;
+      --ice-light: #e7f0f8;
+      --gold: #b88b3b;
+      --gold-light: #e8d5ad;
+      --text-main: #1f344a;
+      --text-muted: #516880;
+      --env-base: #eef4fa;
+      --env-flap-top: #e3ecf5;
+      --env-flap-left: #dce7f2;
+      --env-flap-right: #d4e1ee;
+      --env-flap-bot: #f5f9fd;
+      --env-shadow: rgba(29, 59, 92, 0.16);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(ellipse at 50% -6%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 48%),
+        radial-gradient(circle at 6% 14%, rgba(245, 202, 217, 0.85) 0%, transparent 48%),
+        radial-gradient(circle at 94% 18%, rgba(169, 212, 245, 0.78) 0%, transparent 48%),
+        radial-gradient(circle at 88% 86%, rgba(243, 198, 214, 0.82) 0%, transparent 50%),
+        radial-gradient(circle at 12% 86%, rgba(165, 209, 244, 0.72) 0%, transparent 50%),
+        linear-gradient(145deg, #dff0fb 0%, #ffffff 48%, #f8e2ea 100%);
+      background-attachment: fixed;
+    }
+
+    /* Ambient falling snow canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Burst particle layer */
+    #burst-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 18px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Sound toggle floating control */
+    .sound-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(29, 59, 92, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .sound-btn:hover {
+      background: rgba(255, 255, 255, 0.94);
+      transform: translateY(-1px);
+    }
+
+    /* View transitions */
+    .view {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeUp 0.5s ease both;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top badge */
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(250, 238, 242, 0.88) 100%);
+      border: 1px solid rgba(212, 180, 194, 0.65);
+      box-shadow: 0 6px 20px rgba(29, 59, 92, 0.06);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      margin-top: 8px;
+    }
+    .top-pill .dot {
+      color: var(--gold);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 700px;
+      margin-bottom: 30px;
+      padding: 0 6px;
+    }
+    .hero-title {
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: clamp(2.4rem, 6vw, 3.65rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      font-size: clamp(1.08rem, 2.5vw, 1.32rem);
+      font-weight: 700;
+      color: var(--navy-soft);
+      margin-bottom: 8px;
+    }
+    .hero-desc {
+      font-size: clamp(0.95rem, 2vw, 1.06rem);
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 10px;
+    }
+    .hero-prompt {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: clamp(0.9rem, 1.9vw, 1rem);
+      color: var(--navy);
+      font-weight: 500;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(250, 232, 238, 0.72) 100%);
+      border: 1px solid rgba(209, 166, 182, 0.6);
+      padding: 8px 18px;
+      border-radius: 14px;
+      line-height: 1.7;
+    }
+
+    /* Role cards grid (5 cards: balanced 3 + 2 on desktop, 2+2+1 on tablet, 1 column on phone) */
+    .cards-grid {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .role-card {
+      position: relative;
+      flex: 1 1 255px;
+      max-width: 300px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(29, 59, 92, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .role-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 38px rgba(29, 59, 92, 0.13), 0 8px 20px rgba(197, 132, 152, 0.16), inset 0 1px 0 #ffffff;
+      border-color: rgba(197, 132, 152, 0.62);
+    }
+    .role-card:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    /* Subtle snowflake corner glint */
+    .role-card::before {
+      content: "❄";
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 13px;
+      color: rgba(197, 132, 152, 0.55);
+      pointer-events: none;
+    }
+
+    /* Mini envelope thumbnail inside each card */
+    .mini-env {
+      position: relative;
+      width: 152px;
+      height: 102px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, #f7fbff 0%, #dce7f2 100%);
+      border: 1px solid rgba(154, 184, 212, 0.6);
+      box-shadow: 0 8px 18px rgba(29, 59, 92, 0.12);
+      overflow: hidden;
+      margin-bottom: 16px;
+      transition: transform 0.3s ease;
+    }
+    .role-card:hover .mini-env {
+      transform: scale(1.04) translateY(-2px);
+    }
+    .mini-env .m-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #fae8ef 0%, #f0cbd8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      filter: drop-shadow(0 2px 3px rgba(29, 59, 92, 0.12));
+      z-index: 2;
+    }
+    .mini-env .m-flap-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, #e2ebf5 0%, #d4e1ee 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 1;
+    }
+    .mini-env .m-flap-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(240deg, #dde7f2 0%, #cedceb 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 1;
+    }
+    .mini-env .m-flap-bot {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(0deg, #ffffff 0%, #dcecfb 100%);
+      clip-path: polygon(0 100%, 50% 12%, 100% 100%);
+      z-index: 1;
+    }
+    .mini-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f0d79c 0%, #c69a44 58%, #8f6923 100%);
+      box-shadow: 0 3px 8px rgba(29, 59, 92, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      font-size: 15px;
+      color: #fffdf7;
+      border: 1.5px solid rgba(255, 248, 228, 0.75);
+    }
+
+    .role-title {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .role-tagline {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+      min-height: 2.8em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e7f3fc 0%, #fae4ec 100%);
+      border: 1px solid rgba(197, 132, 152, 0.65);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+    .role-card:hover .open-pill {
+      background: linear-gradient(135deg, #21466d 0%, #4e80ae 60%, #b5778c 100%);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      margin-top: auto;
+      padding: 18px 16px 8px;
+      max-width: 680px;
+      color: var(--text-muted);
+    }
+    .footer-quote {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+      margin-bottom: 6px;
+    }
+    .footer-sign {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-sign .sign-name {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* ======================================
+       ENVELOPE & LETTER VIEW
+       ====================================== */
+    .env-topbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 38px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .btn-back-top, .recipient-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(181, 204, 226, 0.72);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(29, 59, 92, 0.07);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .btn-back-top {
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-back-top:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Main interactive envelope stage */
+    .envelope-stage {
+      width: 100%;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 20px 0 28px;
+    }
+
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .envelope-wrapper.hidden {
+      display: none;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(390px, 88vw);
+      height: clamp(220px, 56vw, 258px);
+      cursor: pointer;
+      perspective: 1100px;
+      transition: transform 0.3s ease;
+      outline: none;
+    }
+    .envelope:hover:not(.opening) {
+      transform: translateY(-5px) scale(1.015);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #dde8f3 0%, #c8d9ea 100%);
+      box-shadow: 0 22px 48px var(--env-shadow), 0 4px 12px rgba(29, 59, 92, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      z-index: 1;
+    }
+
+    /* Letter sheet peeking inside */
+    .env-letter-peek {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 82%;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
+      border: 1px solid rgba(181, 204, 226, 0.7);
+      box-shadow: 0 6px 20px rgba(29, 59, 92, 0.1);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 26px;
+      text-align: center;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    .env-letter-peek .peek-icon {
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: var(--ice-blue);
+    }
+    .env-letter-peek .peek-text {
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .envelope.opening .env-letter-peek {
+      transform: translateY(-48%);
+    }
+
+    /* Side & bottom envelope flaps */
+    .env-flap-left {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(115deg, #e5eef7 0%, #d3e1ef 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .env-flap-right {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(245deg, #dfe9f4 0%, #cbdbea 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .env-flap-bottom {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(0deg, #ffffff 0%, #dcecfb 100%);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      filter: drop-shadow(0 -2px 5px rgba(29, 59, 92, 0.06));
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Animated top flap */
+    .env-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      border-radius: 16px 16px 0 0;
+      background: linear-gradient(180deg, #fcf0f4 0%, #f0cfd9 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.3s;
+      filter: drop-shadow(0 4px 8px rgba(29, 59, 92, 0.14));
+      z-index: 5;
+      backface-visibility: visible;
+    }
+    .envelope.opening .env-flap-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Center wax seal & pill */
+    .wax-seal-btn {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 249, 232, 0.85);
+      background: radial-gradient(circle at 30% 28%, #f4dc9e 0%, #c69a42 54%, #8d6721 100%);
+      box-shadow: 0 8px 20px rgba(29, 59, 92, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.65);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fffef9;
+      font-size: 30px;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .envelope:hover:not(.opening) .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+    .envelope.opening .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.35);
+      pointer-events: none;
+    }
+
+    .seal-caption {
+      position: absolute;
+      top: calc(52% + 44px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(181, 204, 226, 0.7);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(29, 59, 92, 0.1);
+      transition: opacity 0.3s ease;
+    }
+    .envelope.opening .seal-caption {
+      opacity: 0;
+    }
+
+    .env-hint {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy-soft);
+      text-align: center;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(181, 204, 226, 0.5);
+    }
+
+    /* Opened full letter card */
+    .letter-card {
+      display: none;
+      width: min(670px, 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+      border-radius: 26px;
+      border: 1px solid rgba(169, 196, 222, 0.8);
+      box-shadow: 0 24px 60px rgba(29, 59, 92, 0.14), inset 0 1px 0 #ffffff;
+      padding: 36px clamp(20px, 5vw, 44px) 32px;
+      position: relative;
+      overflow: hidden;
+      animation: letterReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .letter-card.visible {
+      display: block;
+    }
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background: linear-gradient(90deg, var(--ice-blue) 0%, var(--blush-accent) 52%, var(--navy) 100%);
+    }
+    .letter-card::after {
+      content: "❄";
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      font-size: 28px;
+      color: rgba(92, 138, 181, 0.18);
+      pointer-events: none;
+    }
+
+    @keyframes letterReveal {
+      from { opacity: 0; transform: translateY(28px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .letter-badge-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #eef5fb 0%, #f6e4ea 100%);
+      border: 1px solid rgba(212, 180, 194, 0.7);
+      font-size: 26px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(29, 59, 92, 0.08);
+    }
+    .letter-greeting {
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: clamp(1.5rem, 3.8vw, 2.05rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .letter-body {
+      font-size: clamp(1rem, 2.15vw, 1.1rem);
+      line-height: 2;
+      color: #294159;
+      text-align: right;
+    }
+    .letter-body p {
+      margin-bottom: 14px;
+    }
+    .letter-closing {
+      margin-top: 18px;
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: clamp(1.18rem, 2.6vw, 1.38rem);
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      background: linear-gradient(135deg, #f1f7fc 0%, #f8edf1 100%);
+      border: 1px solid rgba(212, 180, 194, 0.6);
+      border-radius: 16px;
+      padding: 12px 18px;
+    }
+
+    .letter-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(154, 184, 212, 0.65), transparent);
+      margin: 22px 0 18px;
+    }
+
+    .letter-signoff {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .signoff-text {
+      text-align: right;
+    }
+    .signoff-role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .signoff-name {
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .signoff-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(246, 222, 230, 0.55);
+      border: 1px solid rgba(197, 132, 152, 0.45);
+      color: #8c4f63;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Bottom action buttons in envelope view */
+    .env-bottom-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(29, 59, 92, 0.24);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(29, 59, 92, 0.3);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy);
+      border: 1px solid rgba(154, 184, 212, 0.8);
+      box-shadow: 0 6px 16px rgba(29, 59, 92, 0.08);
+    }
+    .btn-secondary:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Burst particle elements */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      will-change: transform, opacity;
+      font-size: 20px;
+      line-height: 1;
+      z-index: 45;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 16px 14px 28px;
+      }
+      .top-pill {
+        margin-top: 34px;
+        font-size: 12px;
+        padding: 6px 14px;
+      }
+      .role-card {
+        max-width: 100%;
+        flex: 1 1 100%;
+        padding: 18px 16px;
+      }
+      .role-tagline {
+        min-height: auto;
+      }
+      .env-topbar {
+        margin-top: 42px;
+      }
+      .letter-card {
+        padding: 30px 18px 26px;
+      }
+      .btn-action {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div id="burst-layer" aria-hidden="true"></div>
+
+  <button id="sound-toggle" class="sound-btn" type="button" aria-label="تشغيل أو كتم أصوات الصباح والطبيعة">
+    <span id="sound-icon">🌿</span>
+    <span id="sound-label">أصوات الصباح (اضغطي للتشغيل)</span>
+  </button>
+
+  <main class="app-shell">
+    <!-- HOME VIEW -->
+    <section id="home-view" class="view active" aria-label="الصفحة الرئيسية">
+      <div class="top-pill">
+        <span>❄️</span>
+        <span>صباحيات شتوية</span>
+        <span class="dot">•</span>
+        <span>منصة مدرستي • أسبوع تجهيز الاختبارات</span>
+      </div>
+
+      <header class="hero">
+        <h1 class="hero-title">رسائل شتوية</h1>
+        <p class="hero-sub">إلى من يدفئن الصباح بعطائهن..</p>
+        <p class="hero-desc">رسائل تقدير ومحبة دافئة في هذا الصباح الشتوي، ونحن نواصل عطاءنا عن بُعد عبر منصة مدرستي خلال أسبوع تجهيز الأسئلة والاستعداد للاختبارات.</p>
+        <p class="hero-prompt">لكل واحدة منكن دورٌ جميل، وأثرٌ يستحق أن يُحتفى به، اختاري رسالتك واكتشفي كلمات التقدير.</p>
+      </header>
+
+      <div id="cards-grid" class="cards-grid" role="list">
+        <!-- Cards rendered dynamically by script -->
+      </div>
+
+      <footer class="site-footer">
+        <p class="footer-quote">❄️ لأن الصباح يزهر بكم، ولأن العطاء الدافئ يستحق التقدير كل يوم.</p>
+        <p class="footer-sign">
+          <span>إعداد وتنفيذ</span>
+          <span>•</span>
+          <span class="sign-name">امنه شعبي</span>
+        </p>
+      </footer>
+    </section>
+
+    <!-- ENVELOPE & LETTER VIEW -->
+    <section id="envelope-view" class="view" aria-label="عرض الرسالة">
+      <div class="env-topbar">
+        <button id="back-top-btn" class="btn-back-top" type="button">
+          <span>→</span>
+          <span>العودة إلى الصفحة الرئيسية</span>
+        </button>
+        <div id="recipient-badge" class="recipient-badge">
+          <span id="badge-icon">👑</span>
+          <span id="badge-label">مديرة المدرسة</span>
+        </div>
+      </div>
+
+      <div class="envelope-stage">
+        <!-- Interactive closed/opening envelope -->
+        <div id="envelope-wrapper" class="envelope-wrapper">
+          <div id="interactive-envelope" class="envelope" role="button" tabindex="0" aria-label="اضغطي لفتح الرسالة">
+            <div class="env-back"></div>
+            <div class="env-letter-peek">
+              <div class="peek-icon">❄️</div>
+              <div class="peek-text">كلمات شكر وتقدير..</div>
+            </div>
+            <div class="env-flap-left"></div>
+            <div class="env-flap-right"></div>
+            <div class="env-flap-bottom"></div>
+            <div class="env-flap-top"></div>
+            <button id="wax-seal-btn" class="wax-seal-btn" type="button" aria-label="الختم الشمعي - فتح الرسالة">❄</button>
+            <div class="seal-caption">رسالة خاصة لك</div>
+          </div>
+          <p class="env-hint">اضغطي على الظرف أو الختم الشمعي لفتح رسالتك</p>
+        </div>
+
+        <!-- Revealed full letter card -->
+        <article id="letter-card" class="letter-card" aria-live="polite">
+          <div class="letter-header">
+            <div id="letter-icon" class="letter-badge-icon">👑</div>
+            <h2 id="letter-greeting" class="letter-greeting"></h2>
+          </div>
+          <div id="letter-body" class="letter-body"></div>
+          <div id="letter-closing" class="letter-closing"></div>
+          <div class="letter-divider"></div>
+          <div class="letter-signoff">
+            <div class="signoff-text">
+              <div class="signoff-role">إعداد وتنفيذ</div>
+              <div class="signoff-name">امنه شعبي</div>
+            </div>
+            <div class="signoff-stamp">
+              <span>❄️</span>
+              <span>صباحيات الشتاء</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="env-bottom-actions">
+        <button id="back-bottom-btn" class="btn-action btn-primary" type="button">
+          <span>🏠</span>
+          <span>العودة إلى الصفحة الرئيسية</span>
+        </button>
+        <button id="replay-btn" class="btn-action btn-secondary" type="button">
+          <span>✉️</span>
+          <span>إعادة فتح الظرف</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const LETTERS = [
+      {
+        id: 'director',
+        title: 'مديرة المدرسة',
+        shortTitle: 'إلى مديرة المدرسة',
+        icon: '👑',
+        sealIcon: '❄',
+        tagline: '«إلى قائدة مسيرة التميّز»',
+        greeting: 'إلى قائدتنا ومديرتنا الفاضلة..',
+        paragraphs: [
+          'صباح شتوي دافئ يفيض بالسكينة والبركة.. ورغم أن لقاءاتنا لا تزال عن بُعد عبر منصة مدرستي، إلا أن حضورك القيادي وحرصك القريب من الجميع يصنع الدفء والطمأنينة في نفوسنا كل صباح.',
+          'قائدتنا الغالية، شكرًا لكِ على قيادتك الحكيمة لمرحلة العمل عن بُعد، وعلى إشرافك الدقيق هذا الأسبوع على تجهيز الأسئلة والاستعداد للاختبارات، وتقديم الدعم والتوجيه الذي يمنح فريق العمل الثقة والوضوح والتميّز.',
+          'نسأل الله أن يكون صباحك عامرًا بالتوفيق والسداد، وأن يبارك في خطواتك وجهودك، ويجعل هذا الأسبوع مكلّلًا بالجاهزية التامة والأثر الطيب الذي يدوم.'
+        ],
+        closing: 'صباح الخير يا صانعة التميّز.. ودمتِ للريادة عنوانًا عن قُربٍ وعن بُعد.'
+      },
+      {
+        id: 'vice',
+        title: 'وكيلة المدرسة',
+        shortTitle: 'إلى وكيلة المدرسة',
+        icon: '🌟',
+        sealIcon: '✦',
+        tagline: '«إلى ركيزة التنظيم والاتزان»',
+        greeting: 'إلى وكيلتنا الغالية وصاحبة البصمة الهادئة..',
+        paragraphs: [
+          'صباحك شتوي جميل كصفاء قلبك وروعة عطائك.. في ظل استمرار الدوام عن بُعد عبر منصة مدرستي، تتجلى همّتك العالية وحسن تدبيرك لتبقى خطوات العمل المدرسي منظمة ومتناغمة.',
+          'شكرًا لكِ على متابعتك الدؤوبة هذا الأسبوع لتجهيز الأسئلة ومراجعة استعدادات وجداول الاختبارات، وعلى تعاونك الصادق وحرصك الدقيق على كل تفصيل يسهم في استقرار المسيرة التعليمية ونجاحها.',
+          'نسأل الله أن ييسّر لكِ كل أمر، ويمدّك بالصحة والعافية، ويجعل صباحك دافئًا بالرضا، ومكلّلًا بالتوفيق والبهجة.'
+        ],
+        closing: 'صباح العطاء المتجدد.. شكرًا لوجودك الذي يصنع الفرق في كل مرحلة.'
+      },
+      {
+        id: 'counselor',
+        title: 'الموجهة الطلابية',
+        shortTitle: 'إلى الموجهة الطلابية',
+        icon: '💙',
+        sealIcon: '♡',
+        tagline: '«إلى نبض الاحتواء والإرشاد»',
+        greeting: 'إلى موجّهتنا الطلابية الفاضلة..',
+        paragraphs: [
+          'صباح شتوي دافئ يليق بقلبٍ يحتوي الجميع بلطفه.. رغم بُعد المسافات في الدوام عن بُعد عبر منصة مدرستي، يظل صوتك المطمئن وأثرك التربوي أقرب ما يكون لقلوب طالباتنا.',
+          'شكرًا لكِ في هذا الأسبوع المخصّص لتجهيز الأسئلة والاستعداد للاختبارات على دورك الكبير في بثّ الثقة وتخفيف القلق، وتوجيه الطالبات وأسرهن بكل رفقٍ واحتواء ليعبرن فترة الاختبارات بهدوء واستعداد نفسي جميل.',
+          'بارك الله في عطائك وأثرك الممتد، وأدام عليكِ السكينة والتوفيق، وجعل كل كلمة طيبة تقولينها نورًا وأجرًا مضاعفًا في ميزان حسناتك.'
+        ],
+        closing: 'صباح الرفق والأمل.. دمتِ دفئًا للقلوب ونورًا للدروب.'
+      },
+      {
+        id: 'teachers',
+        title: 'المعلمات',
+        shortTitle: 'إلى المعلمات',
+        icon: '📚',
+        sealIcon: '❅',
+        tagline: '«إلى صانعات الأثر وبانيات الأجيال»',
+        greeting: 'إلى زميلاتي المعلمات المبدعات..',
+        paragraphs: [
+          'صباح شتوي معطّر بالورد والامتنان.. مع استمرار رسالتكن السامية عن بُعد عبر منصة مدرستي، تثبتن كل يوم أن الشغف والعطاء لا تحدّهما الشاشات ولا تقلّل منهما المسافات.',
+          'زميلاتي الغاليات، شكرًا لكنّ على جهودكن المباركة هذا الأسبوع في تجهيز الأسئلة، ومراجعة المهارات، وإعداد الاختبارات بكل دقةٍ ومهنيةٍ وإنصاف، وعلى كل لحظة حرصٍ بذلتنه ليكون كلّ سؤال واضحًا ومنصفًا ويعين طالباتنا على إظهار أفضل ما لديهن.',
+          'فأنتن تصنعن الفرق وتنرن المستقبل في كل الظروف. نسأل الله أن يبارك في أوقاتكن وجهودكن العظيمة، ويجعل صباحكن مشرقًا بالهمّة والرضا والتوفيق.'
+        ],
+        closing: 'صباح المجد والعطاء.. أنتن دفء الشتاء وربيع الأجيال.'
+      },
+      {
+        id: 'admin',
+        title: 'الإداريات',
+        shortTitle: 'إلى الإداريات',
+        icon: '🌸',
+        sealIcon: '✧',
+        tagline: '«إلى صانعات الإنجاز»',
+        greeting: 'إلى زميلاتي الإداريات العزيزات..',
+        paragraphs: [
+          'صباح شتوي جميل يليق بإنجازاتكن المستمرة.. خلف كل عملٍ منظّم خلال الدوام عن بُعد عبر منصة مدرستي، تقف أيادٍ مخلصة وعقولٌ مرتّبة تبذل جهدها بروحٍ جميلة وتعاونٍ دائم.',
+          'شكرًا لكنّ في هذا الأسبوع الحافل بتجهيز الأسئلة والاستعداد للاختبارات على كل مهمة أُنجزت بدقة، وكل تنسيق وتنظيم ومتابعة خلف الكواليس ساهمت في انسيابية العمل واستقرار المدرسة ونجاحها.',
+          'أنتن ركيزة مهمة في منظومة العمل المدرسي، ويعطيكنّ العافية على عطائكن المستمر. نسأل الله لكنّ صباحًا دافئًا مفعَمًا بالرضا والتوفيق والسعادة.'
+        ],
+        closing: 'صباح الإنجاز والجمال.. شكرًا لكل ما تقدمنه بإخلاص.'
+      }
+    ];
+
+    // State
+    let currentLetter = null;
+    let isOpening = false;
+    let revealTimer = null;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // Elements
+    const homeView = document.getElementById('home-view');
+    const envelopeView = document.getElementById('envelope-view');
+    const cardsGrid = document.getElementById('cards-grid');
+    const backTopBtn = document.getElementById('back-top-btn');
+    const backBottomBtn = document.getElementById('back-bottom-btn');
+    const replayBtn = document.getElementById('replay-btn');
+    const badgeIcon = document.getElementById('badge-icon');
+    const badgeLabel = document.getElementById('badge-label');
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const interactiveEnvelope = document.getElementById('interactive-envelope');
+    const waxSealBtn = document.getElementById('wax-seal-btn');
+    const letterCard = document.getElementById('letter-card');
+    const letterIcon = document.getElementById('letter-icon');
+    const letterGreeting = document.getElementById('letter-greeting');
+    const letterBody = document.getElementById('letter-body');
+    const letterClosing = document.getElementById('letter-closing');
+    const burstLayer = document.getElementById('burst-layer');
+    const soundToggle = document.getElementById('sound-toggle');
+    const soundIcon = document.getElementById('sound-icon');
+    const soundLabel = document.getElementById('sound-label');
+
+    // Render home cards
+    function renderCards() {
+      cardsGrid.innerHTML = '';
+      LETTERS.forEach((item) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'role-card';
+        card.setAttribute('role', 'listitem');
+        card.innerHTML = `
+          <div class="mini-env" aria-hidden="true">
+            <div class="m-flap-left"></div>
+            <div class="m-flap-right"></div>
+            <div class="m-flap-bot"></div>
+            <div class="m-flap-top"></div>
+            <div class="mini-seal">${item.sealIcon}</div>
+          </div>
+          <div class="role-title">
+            <span>${item.icon}</span>
+            <span>${item.title}</span>
+          </div>
+          <p class="role-tagline">${item.tagline}</p>
+          <span class="open-pill">
+            <span>افتحي الرسالة</span>
+            <span>←</span>
+          </span>
+        `;
+        card.addEventListener('click', () => openRoleView(item));
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    // Realistic Morning Nature Soundscape (Breeze + Birds + Soft Stream) using Web Audio API
+    let ambientRunning = false;
+    let ambientMasterGain = null;
+    let birdTimer = null;
+    let breezeNode = null;
+    let streamNode = null;
+    let userPausedAudio = false;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function createNoiseBuffer(ctx, type = 'pink', seconds = 4) {
+      const length = ctx.sampleRate * seconds;
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      if (type === 'pink') {
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+          b6 = white * 0.115926;
+        }
+      } else {
+        let lastOut = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (lastOut + 0.02 * white) / 1.02;
+          lastOut = data[i];
+          data[i] *= 1.8;
+        }
+      }
+      return buffer;
+    }
+
+    function chirpBird(ctx, dest) {
+      const now = ctx.currentTime;
+      const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      if (pan) {
+        pan.pan.value = (Math.random() * 1.4) - 0.7;
+        pan.connect(dest);
+      }
+      const target = pan || dest;
+
+      const pattern = Math.floor(Math.random() * 3);
+      const baseFreq = 2200 + Math.random() * 1700;
+      const syllables = pattern === 0 ? 2 : pattern === 1 ? 3 : 1;
+
+      for (let i = 0; i < syllables; i++) {
+        const t = now + i * (0.11 + Math.random() * 0.07);
+        const dur = pattern === 2 ? 0.24 : 0.09 + Math.random() * 0.06;
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const env = ctx.createGain();
+        const oGain = ctx.createGain();
+
+        osc.type = 'sine';
+        overtone.type = 'triangle';
+
+        const fStart = baseFreq * (pattern === 1 && i === syllables - 1 ? 1.15 : 0.94 + Math.random() * 0.12);
+        const fPeak = fStart * (1.22 + Math.random() * 0.26);
+        const fEnd = pattern === 2 ? fStart * 0.85 : fStart * (1.02 + Math.random() * 0.18);
+
+        osc.frequency.setValueAtTime(fStart, t);
+        osc.frequency.exponentialRampToValueAtTime(fPeak, t + dur * 0.42);
+        osc.frequency.exponentialRampToValueAtTime(fEnd, t + dur);
+
+        overtone.frequency.setValueAtTime(fStart * 2, t);
+        overtone.frequency.exponentialRampToValueAtTime(fPeak * 2, t + dur * 0.42);
+        overtone.frequency.exponentialRampToValueAtTime(fEnd * 2, t + dur);
+
+        oGain.gain.setValueAtTime(0.14, t);
+
+        const peakVol = 0.032 + Math.random() * 0.022;
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.exponentialRampToValueAtTime(peakVol, t + dur * 0.2);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+        osc.connect(env);
+        overtone.connect(oGain);
+        oGain.connect(env);
+        env.connect(target);
+
+        osc.start(t);
+        overtone.start(t);
+        osc.stop(t + dur + 0.03);
+        overtone.stop(t + dur + 0.03);
+      }
+    }
+
+    function scheduleBirds() {
+      if (!ambientRunning || !soundEnabled) return;
+      const delay = 1400 + Math.random() * 3400;
+      birdTimer = setTimeout(() => {
+        if (!ambientRunning || !soundEnabled) return;
+        try {
+          chirpBird(audioCtx, ambientMasterGain);
+          if (Math.random() > 0.55) {
+            setTimeout(() => {
+              if (ambientRunning && soundEnabled) chirpBird(audioCtx, ambientMasterGain);
+            }, 380 + Math.random() * 520);
+          }
+        } catch (e) {}
+        scheduleBirds();
+      }, delay);
+    }
+
+    function updateSoundButtonUI() {
+      if (soundEnabled && ambientRunning) {
+        soundIcon.textContent = '🌿';
+        soundLabel.textContent = 'أصوات الصباح مفعّلة';
+      } else if (!soundEnabled) {
+        soundIcon.textContent = '🔇';
+        soundLabel.textContent = 'أصوات الصباح مكتومة';
+      } else {
+        soundIcon.textContent = '🌿';
+        soundLabel.textContent = 'أصوات الصباح (اضغطي للتشغيل)';
+      }
+    }
+
+    function startMorningAmbience() {
+      if (ambientRunning || userPausedAudio || !soundEnabled) return;
+      try {
+        const ctx = ensureAudioCtx();
+        ambientMasterGain = ctx.createGain();
+        ambientMasterGain.gain.setValueAtTime(0.001, ctx.currentTime);
+        ambientMasterGain.gain.linearRampToValueAtTime(0.95, ctx.currentTime + 1.8);
+        ambientMasterGain.connect(ctx.destination);
+
+        // Soft morning winter breeze
+        breezeNode = ctx.createBufferSource();
+        breezeNode.buffer = createNoiseBuffer(ctx, 'pink', 5);
+        breezeNode.loop = true;
+
+        const breezeFilter = ctx.createBiquadFilter();
+        breezeFilter.type = 'bandpass';
+        breezeFilter.frequency.value = 340;
+        breezeFilter.Q.value = 0.7;
+
+        const breezeGain = ctx.createGain();
+        breezeGain.gain.value = 0.16;
+
+        // Breathing LFO on breeze
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.frequency.value = 0.11;
+        lfoGain.gain.value = 130;
+        lfo.connect(lfoGain);
+        lfoGain.connect(breezeFilter.frequency);
+        lfo.start();
+
+        breezeNode.connect(breezeFilter);
+        breezeFilter.connect(breezeGain);
+        breezeGain.connect(ambientMasterGain);
+        breezeNode.start();
+
+        // Delicate distant morning stream shimmer
+        streamNode = ctx.createBufferSource();
+        streamNode.buffer = createNoiseBuffer(ctx, 'brown', 4);
+        streamNode.loop = true;
+
+        const streamFilter = ctx.createBiquadFilter();
+        streamFilter.type = 'bandpass';
+        streamFilter.frequency.value = 820;
+        streamFilter.Q.value = 1.4;
+
+        const streamGain = ctx.createGain();
+        streamGain.gain.value = 0.045;
+
+        streamNode.connect(streamFilter);
+        streamFilter.connect(streamGain);
+        streamGain.connect(ambientMasterGain);
+        streamNode.start();
+
+        ambientRunning = true;
+        updateSoundButtonUI();
+
+        // First welcoming bird chirp shortly after starting
+        setTimeout(() => {
+          if (ambientRunning && soundEnabled) chirpBird(ctx, ambientMasterGain);
+        }, 450);
+        scheduleBirds();
+      } catch (e) {
+        // Ignore audio errors silently
+      }
+    }
+
+    function stopMorningAmbience() {
+      if (birdTimer) {
+        clearTimeout(birdTimer);
+        birdTimer = null;
+      }
+      if (ambientMasterGain && audioCtx) {
+        try {
+          const now = audioCtx.currentTime;
+          ambientMasterGain.gain.cancelScheduledValues(now);
+          ambientMasterGain.gain.setTargetAtTime(0.0001, now, 0.25);
+        } catch (e) {}
+      }
+      setTimeout(() => {
+        try {
+          if (breezeNode) { breezeNode.stop(); breezeNode = null; }
+          if (streamNode) { streamNode.stop(); streamNode = null; }
+        } catch (e) {}
+        ambientRunning = false;
+        updateSoundButtonUI();
+      }, 450);
+    }
+
+    function playChime(type = 'open') {
+      if (!soundEnabled) return;
+      try {
+        const ctx = ensureAudioCtx();
+        if (!ambientRunning && !userPausedAudio) {
+          startMorningAmbience();
+        }
+        const now = ctx.currentTime;
+        const notes = type === 'open'
+          ? [523.25, 659.25, 783.99, 1046.5]
+          : [587.33, 783.99];
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(type === 'open' ? 0.048 : 0.025, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.85);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.9);
+        });
+      } catch (e) {}
+    }
+
+    function openRoleView(item) {
+      currentLetter = item;
+      playChime('tap');
+
+      badgeIcon.textContent = item.icon;
+      badgeLabel.textContent = item.shortTitle;
+      waxSealBtn.textContent = item.sealIcon;
+      letterIcon.textContent = item.icon;
+      letterGreeting.textContent = item.greeting;
+      letterBody.innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join('');
+      letterClosing.textContent = item.closing;
+
+      resetEnvelopeState();
+
+      homeView.classList.remove('active');
+      envelopeView.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetEnvelopeState() {
+      if (revealTimer) {
+        clearTimeout(revealTimer);
+        revealTimer = null;
+      }
+      isOpening = false;
+      interactiveEnvelope.classList.remove('opening');
+      envelopeWrapper.classList.remove('hidden');
+      letterCard.classList.remove('visible');
+    }
+
+    function goHome() {
+      playChime('tap');
+      if (revealTimer) {
+        clearTimeout(revealTimer);
+        revealTimer = null;
+      }
+      envelopeView.classList.remove('active');
+      homeView.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function spawnWinterBurst() {
+      const rect = interactiveEnvelope.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+      const symbols = ['❄️', '❅', '✦', '✨', '•', '✧'];
+      const colors = ['#1d3b5c', '#5c8ab5', '#87b7e0', '#d9a1b3', '#f2cad7', '#c69a44', '#ffffff'];
+      const count = 34;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-particle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.fontSize = `${12 + Math.random() * 18}px`;
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        burstLayer.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = 90 + Math.random() * 190;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 45;
+        const rot = (Math.random() - 0.5) * 320;
+        const dur = 950 + Math.random() * 550;
+
+        el.animate(
+          [
+            { transform: 'translate(-50%, -50%) scale(0.4) rotate(0deg)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx * 0.65}px), calc(-50% + ${dy * 0.75}px)) scale(1.1) rotate(${rot * 0.6}deg)`, opacity: 1, offset: 0.55 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + 90}px)) scale(0.5) rotate(${rot}deg)`, opacity: 0 }
+          ],
+          {
+            duration: dur,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'forwards'
+          }
+        );
+
+        setTimeout(() => el.remove(), dur + 60);
+      }
+    }
+
+    function triggerOpenEnvelope() {
+      if (isOpening || !currentLetter) return;
+      isOpening = true;
+      interactiveEnvelope.classList.add('opening');
+      playChime('open');
+
+      setTimeout(() => {
+        spawnWinterBurst();
+      }, 260);
+
+      revealTimer = setTimeout(() => {
+        envelopeWrapper.classList.add('hidden');
+        letterCard.classList.add('visible');
+        isOpening = false;
+      }, 1050);
+    }
+
+    // Event Listeners
+    backTopBtn.addEventListener('click', goHome);
+    backBottomBtn.addEventListener('click', goHome);
+
+    replayBtn.addEventListener('click', () => {
+      playChime('tap');
+      resetEnvelopeState();
+    });
+
+    interactiveEnvelope.addEventListener('click', triggerOpenEnvelope);
+    waxSealBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerOpenEnvelope();
+    });
+    interactiveEnvelope.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerOpenEnvelope();
+      }
+    });
+
+    soundToggle.addEventListener('click', () => {
+      if (!ambientRunning || !soundEnabled) {
+        soundEnabled = true;
+        userPausedAudio = false;
+        startMorningAmbience();
+        playChime('tap');
+      } else {
+        soundEnabled = false;
+        userPausedAudio = true;
+        stopMorningAmbience();
+      }
+      updateSoundButtonUI();
+    });
+
+    // Auto-start morning nature sound gently on first page interaction
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('#sound-toggle')) return;
+      if (soundEnabled && !userPausedAudio && !ambientRunning) {
+        startMorningAmbience();
+      }
+    }, { once: true });
+
+    // Gentle falling snow background canvas
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    let animId = null;
+
+    function resizeSnow() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initSnow() {
+      const count = Math.min(75, Math.max(36, Math.floor(window.innerWidth / 22)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.4 + Math.random() * 3.1,
+        speedY: 0.35 + Math.random() * 0.9,
+        speedX: (Math.random() - 0.5) * 0.45,
+        wobble: Math.random() * Math.PI * 2,
+        opacity: 0.28 + Math.random() * 0.55,
+        isStar: Math.random() > 0.82
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const f of flakes) {
+        f.wobble += 0.015;
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.wobble) * 0.25;
+
+        if (f.y > window.innerHeight + 10) {
+          f.y = -10;
+          f.x = Math.random() * window.innerWidth;
+        }
+        if (f.x > window.innerWidth + 10) f.x = -10;
+        if (f.x < -10) f.x = window.innerWidth + 10;
+
+        ctx.save();
+        ctx.globalAlpha = f.opacity;
+        if (f.isStar) {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `${Math.round(f.r * 3.8)}px sans-serif`;
+          ctx.fillText('❄', f.x, f.y);
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      animId = requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeSnow();
+      initSnow();
+    });
+
+    // Boot
+    renderCards();
+    resizeSnow();
+    initSnow();
+    if (animId) cancelAnimationFrame(animId);
+    drawSnow();
+  </script>
+</body>
+</html>
